@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>FloraType - 나에게 맞는 꽃 찾기</title>
+<style>
+  :root{
+    --bg:#fff8f6;--card:#ffffffd9;--ink:#2f2723;--muted:#7d6d65;--line:#efdcd3;
+    --pink:#ef8faf;--rose:#cf4f78;--peach:#f4b184;--green:#91a878;--lav:#b79bd6;
+    --shadow:0 20px 60px rgba(112,67,70,.15);
+  }
+  *{box-sizing:border-box} body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Pretendard,"Noto Sans KR",sans-serif;color:var(--ink);min-height:100vh;background:radial-gradient(circle at 12% 8%,#ffe4ec 0,transparent 28%),radial-gradient(circle at 88% 15%,#fff0d4 0,transparent 25%),linear-gradient(135deg,#fffaf7,#fff2f7 52%,#f7fff2)}
+  .wrap{width:min(1040px,calc(100% - 32px));margin:0 auto;padding:38px 0 70px}.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:stretch;margin-bottom:24px}.card{background:var(--card);border:1px solid rgba(255,255,255,.8);border-radius:30px;box-shadow:var(--shadow);backdrop-filter:blur(14px)}.heroText{padding:38px}.badge{display:inline-flex;padding:8px 13px;border-radius:999px;background:#fff0f5;color:var(--rose);font-weight:800;margin-bottom:16px}h1{font-size:clamp(36px,5vw,64px);letter-spacing:-.07em;line-height:1.03;margin:0}.lead{font-size:18px;color:var(--muted);line-height:1.75;margin:18px 0 0}.heroVisual{position:relative;min-height:310px;overflow:hidden;background:linear-gradient(145deg,#fff,#fff0f5)}.blob{position:absolute;border-radius:50%;filter:blur(1px)}.b1{width:180px;height:180px;background:#ffd1df;left:44%;top:18%}.b2{width:130px;height:130px;background:#dfeccf;left:26%;top:48%}.b3{width:110px;height:110px;background:#ffe1b8;right:12%;bottom:12%}.flower{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:140px;filter:drop-shadow(0 18px 22px rgba(120,60,75,.2))}.quiz{padding:30px}.top{display:flex;align-items:center;gap:14px;margin-bottom:22px}.progress{height:12px;background:#f4e3dc;border-radius:999px;overflow:hidden;flex:1}.bar{height:100%;width:0%;background:linear-gradient(90deg,var(--pink),var(--peach));border-radius:999px;transition:.3s}.count{font-weight:900;color:var(--rose);min-width:62px;text-align:right}.q{font-size:clamp(25px,3.2vw,39px);letter-spacing:-.05em;margin:0 0 8px}.sub{color:var(--muted);line-height:1.6;margin:0 0 22px}.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.option{border:1px solid var(--line);background:rgba(255,255,255,.82);border-radius:22px;padding:18px;min-height:94px;text-align:left;cursor:pointer;font:inherit;transition:.18s}.option:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(100,60,65,.11);border-color:#efbac9}.option strong{display:block;font-size:18px;margin-bottom:7px}.option span{display:block;color:var(--muted);font-size:14px;line-height:1.5}.actions{display:flex;justify-content:space-between;gap:10px;margin-top:22px}.btn{border:0;border-radius:999px;padding:13px 19px;font-weight:900;cursor:pointer;background:linear-gradient(135deg,var(--rose),var(--pink));color:white;box-shadow:0 10px 26px rgba(207,79,120,.22)}.btn.secondary{background:#fff;color:var(--rose);border:1px solid #f0ccd7;box-shadow:none}.btn:disabled{opacity:.45;cursor:not-allowed}.result{padding:30px;margin-top:24px}.hidden{display:none}.resultGrid{display:grid;grid-template-columns:.9fr 1.1fr;gap:22px}.typeBox{border-radius:26px;padding:28px;color:#fff;background:var(--grad);min-height:520px}.code{font-size:13px;font-weight:900;opacity:.88;letter-spacing:.08em}.typeBox h2{font-size:42px;letter-spacing:-.06em;margin:12px 0}.bigEmoji{font-size:150px;text-align:center;margin:28px 0;filter:drop-shadow(0 16px 18px rgba(0,0,0,.18))}.tag{display:inline-flex;margin:5px 5px 0 0;padding:8px 11px;border-radius:999px;background:rgba(255,255,255,.22);font-weight:800}.section{background:#fff;border:1px solid var(--line);border-radius:24px;padding:22px;margin-bottom:14px}.section h3{margin:0 0 10px;color:var(--rose)}.section p{margin:0;color:var(--muted);line-height:1.7}.bouquet{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.mini{border:1px solid var(--line);border-radius:18px;padding:14px;text-align:center;background:#fffaf8}.mini .e{font-size:34px;display:block}.palette{display:flex;gap:8px;margin-top:14px}.swatch{width:34px;height:34px;border-radius:50%;border:3px solid #fff;box-shadow:0 4px 10px rgba(0,0,0,.1)}.prompt{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:#2f2723;color:#fff9ef;border-radius:16px;padding:16px;line-height:1.6;font-size:13px}.notice{margin-top:14px;color:var(--muted);font-size:13px;line-height:1.6}@media(max-width:800px){.hero,.resultGrid{grid-template-columns:1fr}.options{grid-template-columns:1fr}.bouquet{grid-template-columns:1fr}.heroText{padding:28px}.flower{font-size:110px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="hero">
+    <div class="card heroText">
+      <div class="badge">🌷 FloraType Test</div>
+      <h1>나에게 맞는<br>꽃 성향 테스트</h1>
+      <p class="lead">MBTI 테스트처럼 8개의 질문에 답하면, 당신의 분위기와 취향에 맞는 꽃 특징과 부케 스타일을 추천합니다.</p>
+    </div>
+    <div class="card heroVisual"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="flower">💐</div></div>
+  </section>
+
+  <section id="quiz" class="card quiz">
+    <div class="top"><div class="progress"><div id="bar" class="bar"></div></div><div id="count" class="count"></div></div>
+    <h2 id="question" class="q"></h2>
+    <p id="sub" class="sub"></p>
+    <div id="options" class="options"></div>
+    <div class="actions"><button id="prev" class="btn secondary">이전 질문</button><button id="reset" class="btn secondary">처음부터</button></div>
+    <p class="notice">데모 버전입니다. 실제 서비스에서는 이 설문 점수를 공개 꽃 DB의 색상, 개화시기, 향, 꽃말, 용도 태그와 매칭하면 됩니다.</p>
+  </section>
+
+  <section id="result" class="card result hidden"></section>
+</div>
+<script>
+const questions=[
+{q:'친구들이 보는 내 첫인상은?',sub:'가장 가까운 분위기를 골라주세요.',options:[
+{title:'따뜻하고 편안한 사람',desc:'함께 있으면 마음이 놓이는 타입',s:{warm:3,natural:1,pink:1}},
+{title:'차분하고 단정한 사람',desc:'깔끔하고 신뢰감 있는 타입',s:{calm:3,elegant:1,white:2}},
+{title:'밝고 에너지 있는 사람',desc:'공간의 분위기를 환하게 만드는 타입',s:{fresh:3,vivid:2,yellow:2}},
+{title:'감각 있고 특별한 사람',desc:'취향이 분명하고 기억에 남는 타입',s:{unique:3,purple:2,elegant:1}}
+]},
+{q:'가장 끌리는 색감은?',sub:'부케의 전체 팔레트를 정하는 질문입니다.',options:[
+{title:'말랑한 핑크/코랄',desc:'사랑스럽고 로맨틱한 느낌',s:{pink:3,romantic:2,lovely:2}},
+{title:'아이보리/화이트/그린',desc:'깨끗하고 우아한 느낌',s:{white:3,elegant:2,calm:1}},
+{title:'옐로우/오렌지',desc:'생기 있고 따뜻한 느낌',s:{yellow:3,warm:2,fresh:2}},
+{title:'라벤더/보라/블루',desc:'몽환적이고 개성 있는 느낌',s:{purple:3,unique:2,calm:1}}
+]},
+{q:'꽃을 받는다면 어떤 순간이 좋나요?',sub:'추천 부케의 용도와 메시지를 결정합니다.',options:[
+{title:'특별한 기념일',desc:'오래 기억에 남는 로맨틱한 날',s:{romantic:3,elegant:1,pink:1}},
+{title:'조용한 위로가 필요한 날',desc:'부담 없이 마음을 건네는 순간',s:{calm:3,white:2,natural:1}},
+{title:'새로운 시작을 축하하는 날',desc:'졸업, 입사, 이사처럼 전환점이 있는 날',s:{fresh:3,yellow:2,vivid:1}},
+{title:'그냥 나를 위한 선물',desc:'취향과 기분을 가장 중요하게 보는 선택',s:{unique:2,lovely:1,natural:2}}
+]},
+{q:'선호하는 꽃의 형태는?',sub:'메인 플라워의 실루엣을 정합니다.',options:[
+{title:'크고 풍성한 꽃송이',desc:'작약, 장미처럼 존재감 있는 꽃',s:{romantic:2,elegant:2,pink:1}},
+{title:'작고 여린 꽃들이 모인 느낌',desc:'스위트피, 안개꽃처럼 섬세한 꽃',s:{lovely:3,natural:2}},
+{title:'선이 길고 구조적인 느낌',desc:'카라, 아이리스처럼 모던한 꽃',s:{elegant:3,unique:2,white:1}},
+{title:'들꽃처럼 자연스러운 느낌',desc:'코스모스, 데이지 같은 편안함',s:{natural:3,fresh:1,yellow:1}}
+]},
+{q:'향에 대한 취향은?',sub:'향이 강한 꽃을 추천할지 조절합니다.',options:[
+{title:'향은 약한 게 좋아요',desc:'은은하거나 무향에 가까운 꽃 선호',s:{lowScent:3,calm:1}},
+{title:'은은한 향이면 좋아요',desc:'가까이 갔을 때만 느껴지는 향',s:{midScent:3,elegant:1}},
+{title:'꽃다운 향이 확실히 좋음',desc:'향기까지 기억나는 꽃 선호',s:{highScent:3,romantic:1}},
+{title:'향보다 분위기가 중요해요',desc:'비주얼과 컬러 중심',s:{vivid:1,unique:1,natural:1}}
+]},
+{q:'가장 좋아하는 계절감은?',sub:'계절 꽃 추천에 반영됩니다.',options:[
+{title:'봄',desc:'부드럽고 설레는 느낌',s:{spring:3,pink:1,lovely:1}},
+{title:'여름',desc:'선명하고 싱그러운 느낌',s:{summer:3,fresh:2,vivid:1}},
+{title:'가을',desc:'따뜻하고 깊이 있는 느낌',s:{autumn:3,warm:2,yellow:1}},
+{title:'겨울',desc:'차갑고 깨끗한 느낌',s:{winter:3,white:2,calm:1}}
+]},
+{q:'인테리어 취향에 가까운 것은?',sub:'포장지와 소재 스타일을 정합니다.',options:[
+{title:'우드톤, 린넨, 베이지',desc:'자연스럽고 편안한 무드',s:{natural:3,warm:1}},
+{title:'화이트, 실버, 미니멀',desc:'깔끔하고 세련된 무드',s:{elegant:3,white:1,calm:1}},
+{title:'파스텔, 리본, 귀여운 소품',desc:'사랑스럽고 부드러운 무드',s:{lovely:3,pink:1}},
+{title:'강한 포인트 컬러, 아트 오브제',desc:'개성 있고 감각적인 무드',s:{unique:3,vivid:2}}
+]},
+{q:'부케를 한 단어로 표현한다면?',sub:'최종 결과의 톤을 결정합니다.',options:[
+{title:'로맨틱',desc:'사랑스럽고 풍성한 부케',s:{romantic:3,pink:2}},
+{title:'우아함',desc:'단정하고 고급스러운 부케',s:{elegant:3,white:2}},
+{title:'싱그러움',desc:'밝고 생기 있는 부케',s:{fresh:3,yellow:2,natural:1}},
+{title:'몽환적',desc:'흔하지 않고 신비로운 부케',s:{unique:3,purple:2}}
+]}
+];
+const results=[
+{type:'PEONY',name:'로맨틱 작약형',flower:'작약',emoji:'🌸',grad:'linear-gradient(145deg,#d94f82,#f5a7bb)',test:s=>s.romantic+s.pink>=8,desc:'감정 표현이 풍부하고 따뜻한 인상을 주는 타입입니다. 풍성한 꽃송이와 부드러운 핑크 팔레트가 잘 어울립니다.',meaning:'작약의 대표 이미지는 행복한 사랑, 풍요, 우아함입니다. 기념일, 웨딩, 고백용 부케에 특히 잘 맞습니다.',bouquet:['핑크 작약','가든 로즈','유칼립투스'],palette:['#f5bdc9','#ef91aa','#ffd9df','#fff0e8','#9aac7d'],prompt:'A romantic Korean-style bouquet featuring pink peonies, garden roses, sweet peas, and eucalyptus, soft pastel pink and ivory palette, wrapped in translucent blush paper, satin ribbon, premium florist photography, no text.'},
+{type:'CALLA',name:'우아한 카라형',flower:'카라',emoji:'🤍',grad:'linear-gradient(145deg,#7f8f79,#d7d8c8)',test:s=>s.elegant+s.white>=8,desc:'정돈된 취향과 고급스러운 분위기를 가진 타입입니다. 색을 많이 쓰기보다 선과 여백이 살아있는 꽃이 잘 맞습니다.',meaning:'카라는 순수함, 세련미, 존경의 이미지를 갖습니다. 웨딩, 승진, 격식 있는 선물에 좋습니다.',bouquet:['화이트 카라','리시안셔스','올리브 잎'],palette:['#ffffff','#f1eee5','#dfe3d4','#8b9a78','#c7c8bd'],prompt:'An elegant minimalist bouquet with white calla lilies, lisianthus, olive leaves, ivory and sage green palette, clean Korean florist style, matte white wrapping paper, refined studio lighting, no text.'},
+{type:'DAISY',name:'싱그러운 데이지형',flower:'데이지',emoji:'🌼',grad:'linear-gradient(145deg,#f2a65a,#f7d56e)',test:s=>s.fresh+s.yellow>=8,desc:'밝고 긍정적인 에너지가 강한 타입입니다. 보는 사람까지 기분 좋아지는 선명한 색감과 가벼운 구성이 잘 어울립니다.',meaning:'데이지는 희망, 순수함, 새로운 시작의 이미지가 강합니다. 졸업, 입사, 생일 선물에 잘 맞습니다.',bouquet:['옐로우 데이지','튤립','그린 소재'],palette:['#ffd45a','#f6a85d','#fff4bf','#ffffff','#89aa73'],prompt:'A fresh cheerful bouquet with yellow daisies, tulips, chamomile-like small flowers, bright yellow and white palette, airy green foliage, natural paper wrapping, sunny florist photography, no text.'},
+{type:'LAVENDER',name:'몽환적 라벤더형',flower:'라벤더',emoji:'💜',grad:'linear-gradient(145deg,#8062b7,#c7a6dd)',test:s=>s.unique+s.purple>=7,desc:'취향이 분명하고 감각적인 타입입니다. 흔한 조합보다 신비로운 색감과 독특한 텍스처가 있는 부케가 잘 맞습니다.',meaning:'라벤더는 평온함, 기다림, 섬세한 애정의 이미지를 줍니다. 셀프선물, 위로, 취향 선물에 좋습니다.',bouquet:['라벤더','스위트피','실버 그린'],palette:['#b79bd6','#8062b7','#e8dff1','#f6f0fb','#9aa79c'],prompt:'A dreamy lavender-toned bouquet featuring lavender, purple sweet peas, lisianthus, and silver-green foliage, soft mystical pastel palette, translucent wrapping, elegant Korean florist photography, no text.'},
+{type:'COSMOS',name:'내추럴 코스모스형',flower:'코스모스',emoji:'🌿',grad:'linear-gradient(145deg,#8fa878,#f1b6a6)',test:s=>s.natural>=7,desc:'꾸민 듯 안 꾸민 듯 자연스러운 아름다움이 잘 어울리는 타입입니다. 들꽃 느낌과 여백 있는 구성이 매력을 살립니다.',meaning:'코스모스는 조화, 순정, 편안한 애정의 이미지가 있습니다. 부담 없는 선물이나 일상 선물에 좋습니다.',bouquet:['코스모스','스카비오사','유칼립투스'],palette:['#f3b1b9','#fff4ed','#d8c7b2','#91a878','#6f8c66'],prompt:'A natural garden-style bouquet with cosmos, scabiosa, small wildflowers, eucalyptus and airy greenery, soft pink beige and sage palette, casual kraft wrapping, lifestyle florist photography, no text.'},
+{type:'ROSE',name:'클래식 장미형',flower:'장미',emoji:'🌹',grad:'linear-gradient(145deg,#c9475e,#f0a06e)',test:s=>true,desc:'균형 잡힌 취향을 가진 타입입니다. 너무 과하지 않으면서도 선물의 의미가 분명한 클래식 부케가 잘 어울립니다.',meaning:'장미는 사랑, 감사, 존중을 폭넓게 표현할 수 있어 대부분의 상황에 잘 맞습니다.',bouquet:['장미','라넌큘러스','유칼립투스'],palette:['#e56f82','#f2a38f','#ffe1d6','#fff6ef','#8fa878'],prompt:'A classic romantic bouquet featuring roses, ranunculus, eucalyptus and seasonal fillers, coral pink ivory and sage palette, elegant wrapping paper with ribbon, premium florist photography, no text.'}
+];
+const traitNames={warm:'따뜻한',romantic:'로맨틱한',calm:'차분한',elegant:'우아한',lovely:'사랑스러운',vivid:'선명한',unique:'개성적인',natural:'자연스러운',fresh:'싱그러운',pink:'핑크톤',white:'화이트톤',yellow:'옐로우톤',purple:'퍼플톤'};
+let current=0,answers=[];
+const $=id=>document.getElementById(id);
+function render(){const item=questions[current];$('question').textContent=item.q;$('sub').textContent=item.sub;$('count').textContent=`${current+1} / ${questions.length}`;$('bar').style.width=`${current/questions.length*100}%`;$('prev').disabled=current===0;$('options').innerHTML='';item.options.forEach((o,i)=>{const b=document.createElement('button');b.className='option';b.innerHTML=`<strong>${o.title}</strong><span>${o.desc}</span>`;b.onclick=()=>choose(i);$('options').appendChild(b);});}
+function choose(i){answers[current]=questions[current].options[i];if(current<questions.length-1){current++;render();}else{$('bar').style.width='100%';showResult();}}
+function scores(){const out={};answers.forEach(a=>Object.entries(a.s).forEach(([k,v])=>out[k]=(out[k]||0)+v));return out;}
+function topTraits(s){return Object.entries(s).filter(([k])=>traitNames[k]).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([k])=>traitNames[k]);}
+function showResult(){const s=scores();const r=results.find(x=>x.test(s));const traits=topTraits(s);$('quiz').classList.add('hidden');$('result').classList.remove('hidden');$('result').innerHTML=`<div class="resultGrid"><div class="typeBox" style="--grad:${r.grad}"><div class="code">YOUR FLORA TYPE · ${r.type}</div><h2>${r.name}</h2><p>대표 꽃: <b>${r.flower}</b></p><div class="bigEmoji">${r.emoji}</div><div>${traits.map(t=>`<span class="tag">#${t}</span>`).join('')}</div><br><button class="btn" onclick="restart()">다시 테스트하기</button></div><div><div class="section"><h3>당신의 꽃 특징</h3><p>${r.desc}</p></div><div class="section"><h3>꽃말 & 추천 상황</h3><p>${r.meaning}</p></div><div class="section"><h3>추천 부케 구성</h3><div class="bouquet">${r.bouquet.map((b,i)=>`<div class="mini"><span class="e">${['🌷','🌹','🌿'][i]}</span><b>${b}</b></div>`).join('')}</div><div class="palette">${r.palette.map(c=>`<span class="swatch" style="background:${c}"></span>`).join('')}</div></div><div class="section"><h3>이미지 생성 프롬프트 예시</h3><div class="prompt">${r.prompt}</div></div></div></div>`;$('result').scrollIntoView({behavior:'smooth'});}
+function restart(){current=0;answers=[];$('result').classList.add('hidden');$('quiz').classList.remove('hidden');render();scrollTo({top:0,behavior:'smooth'});}
+$('prev').onclick=()=>{if(current>0){current--;render();}};$('reset').onclick=restart;render();
+</script>
+</body>
+</html>
